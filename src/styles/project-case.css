@@ -172,16 +172,24 @@
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: min(88%, 312px);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
     padding-block-end: 12px;
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
   }
 
+  .project-case-app-gallery:focus-visible { outline-offset: -4px; }
+
   .project-case-app-media {
     scroll-snap-align: start;
   }
+
+  .project-case-app-gallery .project-case-app-media.reveal { transform: none; }
 }
 
 @media (max-width: 680px) {

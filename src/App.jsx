@@ -101,7 +101,7 @@ function SiteRoutes() {
       const viewportHeight = window.innerHeight;
       const visibleHeight = rect ? Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0) : 0;
       const footerVisible = visibleHeight > 0 && visibleHeight >= Math.min(rect.height, viewportHeight) / 2;
-      document.body.dataset.footerVisible = String(footerVisible);
+      document.documentElement.dataset.footerVisible = String(footerVisible);
     };
     const queuePageColor = () => { if (colorFrame === null) colorFrame = requestAnimationFrame(updatePageColor); };
     const colorResize = new ResizeObserver(queuePageColor);
@@ -134,7 +134,7 @@ function SiteRoutes() {
       window.removeEventListener('resize', queuePageColor);
       colorResize.disconnect();
       if (colorFrame !== null) cancelAnimationFrame(colorFrame);
-      delete document.body.dataset.footerVisible;
+      delete document.documentElement.dataset.footerVisible;
       mutations.disconnect();
       reduced.removeEventListener('change', showReducedMotionContent);
     };
