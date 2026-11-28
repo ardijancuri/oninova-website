@@ -1,0 +1,60 @@
+.lenis { scroll-behavior: auto; }
+.reveal, .motion-section {
+  transition: transform .8s var(--media-ease), opacity .8s var(--media-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-reveal='pending'] { opacity: 0; transform: translateY(5rem); }
+.reveal[data-reveal='visible'] { opacity: 1; transform: translateY(0); }
+.motion-section[data-reveal='pending'] { transform: translateY(5rem); }
+.motion-section[data-reveal='visible'] { transform: translateY(0); }
+.reveal[data-motion='image'] { opacity: 1; }
+.reveal[data-motion='image'] img, .reveal[data-motion='image'] video {
+  transition: transform .8s var(--media-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-motion='image'][data-reveal='pending'] img,
+.reveal[data-motion='image'][data-reveal='pending'] video { transform: scale(1.2); }
+.reveal[data-motion='image'][data-reveal='visible'] img,
+.reveal[data-motion='image'][data-reveal='visible'] video { transform: scale(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-description, .inner-hero-bottom { animation: hero-description-in .6s var(--ease) .2s backwards; }
+  @keyframes hero-description-in {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+.reveal[data-motion='description'] { transition-delay: .3s; }
+.reveal[data-motion='description'][data-reveal='pending'] { transform: translateX(10px); }
+.motion-title { transition: none; }
+.motion-title[data-reveal='pending'], .motion-title[data-reveal='visible'] { opacity: 1; transform: none; }
+.motion-line { display: block; }
+.motion-word { display: inline-block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; vertical-align: top; }
+.motion-word:not(:last-child) { margin-right: .22em; }
+.motion-word > span { display: inline-block; transition: transform .5s var(--media-ease), opacity .5s var(--media-ease); transition-delay: var(--word-delay, 0ms); }
+.motion-title[data-reveal='pending'] .motion-word > span { transform: translateY(.3em); opacity: 0; }
+.motion-title[data-reveal='visible'] .motion-word > span { transform: translateY(0); opacity: 1; }
+.motion-title[data-motion-kind='hero'] .motion-word > span { animation: hero-word-in .6s var(--ease) both; animation-delay: var(--word-delay, 0ms); transition: none; }
+@keyframes hero-word-in { from { opacity: 0; transform: translateY(.4em); } to { opacity: 1; transform: translateY(0); } }
+.motion-title[data-motion-kind='hero'][data-reveal='pending'] .motion-word > span { transform: translateY(.4em); }
+.motion-title[data-motion-kind='section'] .motion-word > span { transition-timing-function: ease-in-out; }
+.motion-title[data-motion-kind='section'][data-reveal='pending'] .motion-word > span { transform: translateY(20%); }
+.motion-title .motion-word[data-reveal='pending'] > span { opacity: 0; transform: translateY(.3em); }
+.motion-title .motion-word[data-reveal='visible'] > span { opacity: 1; transform: translateY(0); }
+.motion-title[data-motion-kind='section'] .motion-word[data-reveal='pending'] > span { transform: translateY(20%); }
+.motion-cursor-position { position: fixed; top: 0; left: 0; z-index: 80; pointer-events: none; }
+.motion-cursor-chip { position: absolute; translate: -50% -50%; display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-radius: 16px; background: var(--accent); color: var(--ink); white-space: nowrap; font-size: 14px; font-weight: 600; text-transform: uppercase; }
+.motion-cursor-chip svg { width: 22px; height: 22px; flex-shrink: 0; }
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .motion-cursor-target.is-interactive, .motion-cursor-target.is-interactive a, .motion-cursor-target.is-interactive button { cursor: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .motion-section, .motion-word > span { transition: none !important; }
+  .reveal[data-reveal='pending'], .motion-section[data-reveal='pending'],
+  .motion-title[data-reveal='pending'] .motion-word > span,
+  .motion-title .motion-word[data-reveal='pending'] > span { opacity: 1; transform: none; }
+  .motion-title[data-motion-kind='section'] .motion-word[data-reveal='pending'] > span { transform: none; }
+  .reveal[data-motion='image'][data-reveal='pending'] img,
+  .reveal[data-motion='image'][data-reveal='pending'] video { transform: none; }
+  .motion-cursor-position { display: none; }
+  .motion-title[data-motion-kind='hero'] .motion-word > span { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

@@ -1,123 +1,114 @@
-import React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import oninovaIcon from '../assets/images/oninova-icon.svg';
-import argjiraLogo from '../assets/clients-logo/argjira.svg';
-import aquaductLogo from '../assets/clients-logo/Aquaduct.png';
-import bestMobileLogo from '../assets/clients-logo/bestmobile logo.png';
-import burdemLogo from '../assets/clients-logo/burdem-logo.png';
-import captainLogo from '../assets/clients-logo/captain.png';
-import cioccolatitalianiLogo from '../assets/clients-logo/cio.svg';
-import clixomeLogo from '../assets/clients-logo/Clixome.png';
-import flutraLogo from '../assets/clients-logo/flutra.png';
-import lesnamaxLogo from '../assets/clients-logo/lesnamax.png';
-import liriLogo from '../assets/clients-logo/liri-logo.png';
-import marahLogo from '../assets/clients-logo/marah.png';
-import marigoLogo from '../assets/clients-logo/marigo.png';
-import maxteriorLogo from '../assets/clients-logo/maxteriorlogo.png';
-import monfrereLogo from '../assets/clients-logo/monfrere logo.png';
-import pevalitLogo from '../assets/clients-logo/pevalit.png';
-import premiumParkLogo from '../assets/clients-logo/premium park.png';
-import salltanetLogo from '../assets/clients-logo/salltanet.png';
-import sarajevaLogo from '../assets/clients-logo/sarajeva.png';
-import sarajevaGrillLogo from '../assets/clients-logo/sarajeva-grill.png';
-import sphiseLogo from '../assets/clients-logo/sphise-white-logo.png';
-import takatLogo from '../assets/clients-logo/takat-logo.png';
-import tesorounoLogo from '../assets/clients-logo/tesorouno.png';
-import tiamoLogo from '../assets/clients-logo/tiamo-logo.png';
-import tonusLogo from '../assets/clients-logo/tonus.svg';
-import troftaLogo from '../assets/clients-logo/Trofta-istog.png';
+import strategyImage from '../assets/insights/product-strategy.webp';
+import designImage from '../assets/insights/design-development.webp';
+import yougoImage from '../assets/insights/yougo-esim.webp';
+import { ArrowIcon, MotionTitle, PlusIcon } from './Icons';
+import '../styles/clients-motion.css';
 
+const logos = Object.entries(import.meta.glob('../assets/clients-logo/*', { eager: true, query: '?url', import: 'default' })).map(([path, src]) => {
+  const filename = path.split('/').pop();
+  const name = filename === 'sphise-white-logo.png' ? 'Sphise' : filename.replace(/\.(svg|png)$/i, '').replace(/[-_]/g, ' ').replace(/ logo$/i, '');
+  return { src, name };
+});
 
-const FourthSection = () => {
-  // Logo mapping object for easy lookup
-  const logoMap = {
-    "ARGJIRA": argjiraLogo,
-    "AQUADUCT RESIDENCE": aquaductLogo,
-    "best mobile": bestMobileLogo,
-    "BURDEM": burdemLogo,
-    "Captain Candy": captainLogo,
-    "cioccolatitaliani": cioccolatitalianiLogo,
-    "CLIXOME": clixomeLogo,
-    "FLUTRA": flutraLogo,
-    "LESNA MAX": lesnamaxLogo,
-    "LIRI": liriLogo,
-    "MARAH": marahLogo,
-    "MARIGO LOUNGE BAR": marigoLogo,
-    "Maxterior": maxteriorLogo,
-    "MONFRÈRE": monfrereLogo,
-    "Pevalit": pevalitLogo,
-    "PREMIUM PARK": premiumParkLogo,
-    "salltanet": salltanetLogo,
-    "SARAJEVA GRILL": sarajevaGrillLogo,
-    "SARAJEVA STEAK HOUSE": sarajevaLogo,
-    "Sphise": sphiseLogo,
-    "TAKAT STUDIOS": takatLogo,
-    "TESOROUNO": tesorounoLogo,
-    "Tiamo": tiamoLogo,
-    "Tonus": tonusLogo,
-    "TROFTA ISTOG": troftaLogo
-  };
+function ClientLogos() {
+  const rowRef = useRef(null);
+  const [cycle, setCycle] = useState(0);
+  const [columnCount, setColumnCount] = useState(() => window.innerWidth < 768 ? 3 : window.innerWidth < 1280 ? 5 : 6);
+  const logoColumns = Array.from({ length: columnCount }, (_, columnIndex) => logos.filter((_, index) => index % columnCount === columnIndex));
+  useEffect(() => {
+    const resize = () => setColumnCount(window.innerWidth < 768 ? 3 : window.innerWidth < 1280 ? 5 : 6);
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
 
-  // Alphabetically ordered logos
-  const alphabeticallyOrderedLogos = [
-    "ARGJIRA", "AQUADUCT RESIDENCE", "best mobile", "BURDEM", "Captain Candy",
-    "cioccolatitaliani", "CLIXOME", "FLUTRA", "LESNA MAX", "LIRI",
-    "MARAH", "MARIGO LOUNGE BAR", "Maxterior", "MONFRÈRE", "Pevalit",
-    "PREMIUM PARK", "salltanet", "SARAJEVA GRILL", "SARAJEVA STEAK HOUSE", "Sphise",
-    "TAKAT STUDIOS", "TESOROUNO", "Tiamo", "Tonus", "TROFTA ISTOG"
-  ];
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let started = false;
+    let timer = null;
+    const syncRotation = () => {
+      if (timer !== null) window.clearInterval(timer);
+      timer = null;
+      if (started && !reduced.matches) timer = window.setInterval(() => setCycle((value) => value + 1), 4000);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .5) return;
+      started = true;
+      observer.disconnect();
+      syncRotation();
+    }, { threshold: .5 });
+    observer.observe(row);
+    reduced.addEventListener('change', syncRotation);
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener('change', syncRotation);
+      if (timer !== null) window.clearInterval(timer);
+    };
+  }, []);
 
+  return <div ref={rowRef} className="client-logo-motion">
+    <div className="client-logo-rotator">
+      {logoColumns.map((column, columnIndex) => {
+        const activeIndex = cycle % column.length;
+        return <div className="client-logo-column" key={columnIndex}>
+          {column.map((logo, logoIndex) => <div
+            className={`rotating-client-logo${logoIndex === activeIndex ? ' is-active' : ''}`}
+            key={logo.src}
+            aria-hidden={logoIndex !== activeIndex}
+            style={{ transform: `translateY(-${100 * activeIndex}%)`, '--client-stagger': `${240 * columnIndex}ms` }}
+          ><img src={logo.src} alt={logo.name} loading="eager" fetchPriority="low" /></div>)}
+        </div>;
+      })}
+    </div>
+    <div className="client-logo-static client-logo-grid">{logos.map((logo) => <div className="client-logo" key={logo.src}><img src={logo.src} alt={logo.name} loading="lazy" /></div>)}</div>
+  </div>;
+}
+
+const questions = [
+  ['What can you build for us?', 'We build websites, online stores, apps, and tools for managing customers, stock, and orders. We also build AI assistants that can sort requests and pull information from documents.'],
+  ['Can you take a project from idea to launch?', 'Yes. The same team can plan, design, and build it, then help with updates after launch.'],
+  ['How do we get started?', 'Tell us what you’re working on and where you need help. We’ll talk through what makes sense to do first.'],
+  ['Do you work with teams remotely?', 'Yes. We’re based in Skopje, North Macedonia, and work with clients remotely.'],
+];
+const insights = [
+  { title: 'What to build first', text: 'Decide what goes into the first release and what can wait.', image: strategyImage, tag: 'Product strategy', to: '/services#product-strategy' },
+  { title: 'From design to development', text: 'We design the screens and build the software behind them.', image: designImage, tag: 'Design & development', to: '/services#software-development' },
+  { title: 'Branding YouGo eSIM for travelers', text: 'A SIM card mascot and familiar travel objects give YouGo its look.', image: yougoImage, tag: 'Case study', to: '/work/yougosim' },
+];
+
+export default function FourthSection() {
+  const [openQuestion, setOpenQuestion] = useState(null);
   return (
-    <section className="bg-white py-20 min-h-screen flex items-center">
-      <div className="max-w-[1800px] w-full">
-        {/* Top Section - Content with two columns */}
-        <div className="flex flex-col lg:flex-row items-start justify-end gap-12 mb-16">
-          {/* Left Content - Icon */}
-          <div className="flex-shrink-0">
-          </div>
-
-          <div className="flex-1 lg:flex-none lg:max-w-[80%] 2xl:max-w-[60%]">
-            {/* Top Sub-section - Title and Description in two columns */}
-            <div className="md:mb-10 flex flex-col md:flex-row gap-8 lg:gap-10 justify-end">
-              {/* Title Column */}
-              <div className="flex-shrink-0">
-                <div className="md:w-[160px] lg:w-[228px] flex items-start md:justify-end">
-                  <img src={oninovaIcon} alt="Oninova Icon" className="w-[50px] md:w-auto" />
-                </div>
-              </div>
-
-              {/* Description Column */}
-              <div className="flex-1 lg:max-w-[700px]">
-                <p className="text-[20px] md:text-[26px] lg:text-[35px] text-gray-800 leading-[1.2] lg:pr-[80px]">
-                  From idea to launch and daily operations, we help businesses turn complex processes into practical digital tools.
-                </p>
-              </div>
-            </div>
-          </div>
+    <>
+      <section className="home-clients page-container motion-section">
+        <MotionTitle kind="section" className="client-heading" lines={['Working with clients', 'who push boundaries']} />
+        <ClientLogos />
+        <div className="home-approach reveal" id="our-approach">
+          <img className="home-approach-icon" src={oninovaIcon} alt="" width="88" height="80" />
+          <span className="approach-label">OUR APPROACH</span>
+          <p>We start by asking how you do things today and what gets in the way. That helps us decide what to build and which tasks are worth automating.</p>
         </div>
-
-        {/* Black Breaking Line */}
-        <div className="w-full h-px bg-black my-24"></div>
-
-        {/* Bottom Section - Logo Grid in Alphabetical Order */}
-        <div className="max-w-6xl mx-auto md:pt-10">
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-8 gap-6 gap-y-14 lg:gap-14">
-            {alphabeticallyOrderedLogos.map((logo, index) => (
-              <div
-                key={index}
-                className={`flex items-center justify-center ${logo === "CLIXOME" ? "lg:hidden" : ""}`}
-              >
-                <img
-                  src={logoMap[logo]}
-                  alt={logo}
-                  className="h-auto max-h-[25px] md:max-h-none opacity-80 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-pointer"
-                />
-              </div>
-            ))}
-          </div>
+      </section>
+      <section className="home-insights page-container">
+        <div className="home-section-heading motion-section">
+          <MotionTitle kind="section" lines={['Ideas, products', '& possibilities']} />
         </div>
-      </div>
-    </section>
+        <div className="insight-grid">{insights.map(item => <Link key={item.title} to={item.to} className="insight-card reveal"><div className="insight-image"><img src={item.image} alt="" loading="lazy" /></div><span className="insight-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.text}</p><span className="insight-read">Explore <ArrowIcon /></span></Link>)}</div>
+        <div className="section-bottom-link reveal"><Link to="/services" className="text-link">More about what we do <ArrowIcon /></Link></div>
+      </section>
+      <section className="home-faq page-container">
+        <MotionTitle kind="section" className="faq-heading" lines={['FAQs']} />
+        <div className="faq-list motion-section">{questions.map(([question, answer], index) => (
+          <div className={`faq-item ${openQuestion === index ? 'is-open' : ''}`} key={question}>
+            <h3><button aria-expanded={openQuestion === index} aria-controls={`faq-answer-${index}`} id={`faq-question-${index}`} onClick={() => setOpenQuestion(openQuestion === index ? null : index)}><PlusIcon className="faq-plus" /><span>{question}</span></button></h3>
+            <div className="faq-answer" id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} inert={openQuestion !== index ? true : undefined}><div><p>{answer}{index === 2 && <> <Link to="/schedule">Let’s talk <ArrowIcon /></Link></>}</p></div></div>
+          </div>
+        ))}</div>
+      </section>
+    </>
   );
-};
-
-export default FourthSection; 
+}

@@ -1,22 +1,65 @@
-import React from 'react';
-import ProjectCarousel from './ProjectCarousel';
+import { Link } from 'react-router-dom';
+import argjira from '../assets/work/covers/argjira.webp';
+import bestMobile from '../assets/work/covers/best-mobile-storefront.webp';
+import { recentProjects } from '../data/recentProjects';
+import { yougoBrandingProject } from '../data/yougoProjects';
+import argjiraCase from '../pages/cases/argjira';
+import { ArrowIcon, MotionTitle } from './Icons';
+import { MotionCursor } from './MotionCursor';
 
-const ThirdSection = () => {
-  return (
-    <section className="bg-white py-10 flex items-center">
-      <div className="w-full max-w-[1800px] mx-auto">
-        {/* Section Title */}
-        <div className="mb-10">
-          <h2 className="text-[36px] md:text-[65px] lg:text-[87px] font-bold text-black text-left">
-            Recent Projects
-          </h2>
-        </div>
-        
-        {/* Project Carousel */}
-        <ProjectCarousel />
+const projects = [
+  ...[...recentProjects, yougoBrandingProject].map(({ title, description, summary, services, image, link }) => ({
+    title,
+    description: summary ?? description,
+    tags: services,
+    image,
+    to: link,
+  })),
+  {
+    title: argjiraCase.name,
+    description: 'Point-of-sale software for selling gold by weight, managing inventory, and tracking invoices.',
+    tags: argjiraCase.services,
+    image: argjira,
+    to: '/work/argjira',
+  },
+  {
+    title: 'Best Mobile',
+    description: 'An online phone store and custom retail software for CRM, inventory, and POS.',
+    tags: ['E-commerce', 'UI/UX', 'Development', 'Retail Software', 'POS'],
+    image: bestMobile,
+    to: '/work/best-mobile',
+  },
+];
+
+function ProjectCard({ project }) {
+  const image = <div className="home-project-image"><img src={project.image} alt={`${project.title} project by Oninova`} loading="lazy" decoding="async" /></div>;
+  const content = (
+    <>
+      {project.to ? <MotionCursor label="View work" className="home-project-cursor">{image}</MotionCursor> : image}
+      <div className="home-project-info">
+        <MotionTitle as="h3" lines={[project.title]} />
+        <p className="reveal" data-motion="description">{project.description}</p>
+        <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
       </div>
+    </>
+  );
+  return (
+    <article className="home-project reveal">
+      {project.to ? <Link to={project.to} className="block" viewTransition>{content}</Link> : content}
+    </article>
+  );
+}
+
+export default function ThirdSection() {
+  return (
+    <section className="home-work page-container" id="selected-work">
+      <div className="home-work-layout">
+        <MotionTitle kind="section" className="work-section-heading" lines={['Selected', 'Works']} />
+        <div className="home-project-grid">
+          {projects.map((project) => <ProjectCard key={project.title} project={project} />)}
+        </div>
+      </div>
+      <div className="section-bottom-link reveal"><Link to="/work" className="text-link">More of our work <ArrowIcon /></Link></div>
     </section>
   );
-};
-
-export default ThirdSection; 
+}

@@ -1,257 +1,210 @@
-import React, { useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import Navigation from '../components/Navigation';
 import WorkHero from '../components/WorkHero';
 import Footer from '../components/Footer';
-import tonusImage from '../assets/images/tonus.avif';
-import trofta from '../assets/images/trofta.avif';
-import tiamo from '../assets/images/tiamo.avif';
-import monfrere from '../assets/images/monfrere.avif';
-import pevalit from '../assets/images/pevalit.avif';
-import flutra from '../assets/images/flutra.avif';
-import bestMobile from '../assets/images/best-mobile.avif';
-import marah from '../assets/images/marah.avif';
+import { ArrowIcon, MotionTitle } from '../components/Icons';
+import { MotionCursor } from '../components/MotionCursor';
+import { recentProjects } from '../data/recentProjects';
+import { yougoBrandingProject } from '../data/yougoProjects';
+import { projectCases } from './projectCases';
+import argjira from '../assets/work/covers/argjira.webp';
+import dizelServisSlave from '../assets/work/covers/dizel-servis-slave.webp';
+import homeplus from '../assets/work/covers/homeplus.webp';
+import nukaHome from '../assets/work/covers/nuka-home.webp';
+import sallta from '../assets/work/covers/sallta.webp';
+import takatTv from '../assets/work/covers/takat-tv.webp';
+import tonusImage from '../assets/work/covers/tonus-hd.webp';
+import trofta from '../assets/work/covers/trofta-hd.webp';
+import tiamo from '../assets/work/covers/tiamo-hd.webp';
+import monfrere from '../assets/work/covers/monfrere.webp';
+import pevalit from '../assets/work/covers/pevalit.webp';
+import flutra from '../assets/work/covers/flutra-shoes.webp';
+import bestMobile from '../assets/work/covers/best-mobile-storefront.webp';
+import marah from '../assets/work/covers/marah-homepage-hd.webp';
 import premiumPark from '../assets/images/premium-park.avif';
-import burdemPlastik from '../assets/images/burdemplastik.avif';
+import burdemPlastik from '../assets/work/covers/burdem-plastik-hd.webp';
 import ocean from '../assets/images/ocean.avif';
-import cioccolatitaliani from '../assets/images/cioccolatitaliani.avif';
-import tesorouno from '../assets/images/tesorouno.avif';
-import lesnamax from '../assets/images/lesnamax.avif';
-import yougosimWork from '../assets/images/yougosim-work.jpg';
+import cioccolatitaliani from '../assets/work/covers/cioccolatitaliani-hd.webp';
+import tesorouno from '../assets/work/covers/tesorouno-hd.webp';
+import lesnamax from '../assets/work/covers/lesnamax-hd.webp';
+import saraTransporte from '../assets/work/covers/sara-transporte.webp';
+import '../styles/inner-pages.css';
 
 const projects = [
+  ...recentProjects,
   {
-    title: "YouGo eSIM",
-    description: "eSIM Marketplace Web app",
-    image: yougosimWork,
-    fixedFrame: true,
-    link: "/work/yougosim"
+    id: 'homeplus',
+    title: projectCases.homeplus.name,
+    description: 'An upcoming online store for home goods, garden supplies, and DIY tools.',
+    image: homeplus,
+    width: 1254,
+    height: 1254,
+    link: '/work/homeplus',
+    services: projectCases.homeplus.services,
   },
   {
-    title: "Tonus",
-    description: "3d interactive website",
-    image: tonusImage
+    title: 'Argjira', description: 'A point-of-sale system for selling gold by weight, managing stock, and tracking invoices.', image: argjira, width: 1254, height: 1254, link: '/work/argjira',
+    services: projectCases.argjira.services,
   },
   {
-    title: "Trofta",
-    description: "Website & Booking System",
-    image: trofta
+    title: 'Nuka Home', description: 'A home textiles store with a browsable product catalog and a dedicated wholesale request form.', image: nukaHome, width: 1254, height: 1254, link: '/work/nuka-home',
+    services: projectCases['nuka-home'].services,
+  },
+  yougoBrandingProject,
+  {
+    title: 'Pevalit', description: 'A multilingual catalog where buyers can compare construction materials, check specifications, and request a quote.', image: pevalit, width: 1254, height: 1254, link: '/work/pevalit',
+    services: projectCases.pevalit.services,
   },
   {
-    title: "Tiamo",
-    description: "Website",
-    image: tiamo
+    title: 'Best Mobile', description: 'Online store and retail software for CRM, inventory, and POS', image: bestMobile, width: 1254, height: 1254, link: '/work/best-mobile',
+    services: projectCases['best-mobile'].services,
   },
   {
-    title: "Monfrere",
-    description: "Website",
-    image: monfrere
+    title: 'Marah', description: 'A womenswear store that connects runway and campaign photography with shoppable collections.', image: marah, width: 1200, height: 1200, link: '/work/marah',
+    services: projectCases.marah.services,
   },
   {
-    title: "Pevalit",
-    description: "Website",
-    image: pevalit
+    title: 'LesnaMax', description: 'A redesigned furniture and home goods catalog for browsing by room or product type.', image: lesnamax, width: 1066, height: 1475, link: '/work/lesnamax',
+    services: projectCases.lesnamax.services,
   },
   {
-    title: "Flutra Shoes",
-    description: "UI/UX Design",
-    image: flutra
+    id: 'sara-transporte-ag',
+    title: 'Sara Transporte AG',
+    description: 'Multilingual logistics website',
+    services: ['Web design', 'Development'],
+    image: saraTransporte,
+    width: 1250,
+    height: 1250,
+    link: '/work/sara-transporte-ag',
   },
   {
-    title: "Best Mobile",
-    description: "E-Commerce",
-    image: bestMobile
+    title: 'Tonus', description: 'An interactive 3D website showcasing Tonus bread and its packaging.', image: tonusImage, width: 1293, height: 1217,
+    services: ['3D website'],
   },
   {
-    title: "Marah",
-    description: "E-Commerce",
-    image: marah
+    title: 'Flutra Shoes', description: 'An online footwear store designed to help shoppers browse by style, brand, and size.', image: flutra, width: 1254, height: 1254, link: '/work/flutra-shoes',
+    services: projectCases['flutra-shoes'].services,
   },
   {
-    title: "Premium Park Hotel",
-    description: "Website",
-    image: premiumPark
+    title: 'Trofta', description: 'A hotel website and booking system for exploring rooms, suites, dining, and spa facilities.', image: trofta, width: 1157, height: 1360,
+    services: ['Website', 'Booking system'],
   },
   {
-    title: "Burdem Plastik",
-    description: "Website Catalog",
-    image: burdemPlastik
+    title: 'Salltanet', description: 'A website that introduces the brand agency’s approach, showreel, and creative services.', image: sallta, width: 1254, height: 1254, link: '/work/sallta',
+    services: projectCases.sallta.services,
   },
   {
-    title: "Ocean",
-    description: "Website Redesign",
-    image: ocean
+    title: 'Takat Studios', description: 'A film portfolio where producers can watch commercial work, browse the equipment guide, and contact the studio.', image: takatTv, width: 1254, height: 1254, link: '/work/takat-tv',
+    services: projectCases['takat-tv'].services,
   },
   {
-    title: "Cioccolatitaliani",
-    description: "Digital Menu",
-    image: cioccolatitaliani
+    title: 'Tiamo', description: 'A product website for browsing Tiamo’s selection of beef and chicken products.', image: tiamo, width: 1099, height: 1431,
+    services: ['Website'],
   },
   {
-    title: "Tesorouno",
-    description: "Website",
-    image: tesorouno
+    title: 'Burdem Plastik', description: 'An online catalog for browsing plastic packaging and container options.', image: burdemPlastik, width: 1075, height: 1463,
+    services: ['Website', 'Product catalog'],
   },
   {
-    title: "LesnaMax",
-    description: "UI/UX Redesign",
-    image: lesnamax
-  }
+    title: 'Monfrere', description: 'A restaurant website with a photo-led menu that highlights featured dishes.', image: monfrere, width: 1462, height: 1076,
+    services: ['Website'],
+  },
+  {
+    title: 'Premium Park Hotel', description: 'A hotel website for exploring rooms, planning a conference, and booking a stay in Prizren.', image: premiumPark, width: 441, height: 785, link: '/work/premium-park-hotel',
+    services: projectCases['premium-park-hotel'].services,
+  },
+  {
+    title: 'Dizel Servis Slave', description: 'A bilingual website that helps drivers find diesel repair services and call the workshop.', image: dizelServisSlave, width: 1254, height: 1254, link: '/work/dizel-servis-slave',
+    services: projectCases['dizel-servis-slave'].services,
+  },
+  {
+    title: 'Ocean', description: 'A website redesign built around bold color and playful 3D imagery.', image: ocean, width: 441, height: 489,
+    services: ['Website redesign'],
+  },
+  {
+    title: 'Cioccolatitaliani', description: 'A mobile-friendly digital menu with photography to help diners explore the dishes.', image: cioccolatitaliani, width: 1131, height: 1391,
+    services: ['Digital menu'],
+  },
+  {
+    title: 'Tesorouno', description: 'A product showcase that presents the range through its colors, finishes, and details.', image: tesorouno, width: 1151, height: 1366,
+    services: ['Website'],
+  },
 ];
 
-const projectImageRadiusClass = 'rounded-lg';
+const coverRatios = {
+  oriente: '4 / 5',
+  argjira: '5 / 4',
+  pevalit: '5 / 4',
+  'best-mobile': '4 / 5',
+};
 
-const ProjectImage = ({ src, alt, className, containerClassName = '', loaded, onLoad, reserveAspectRatio }) => {
-  return (
-    <div
-      className={`relative ${containerClassName}`}
-      style={!loaded && reserveAspectRatio ? { aspectRatio: reserveAspectRatio } : undefined}
-    >
-      {!loaded && <div className={`skeleton absolute inset-0 ${projectImageRadiusClass}`} />}
-      <img
-        src={src}
-        alt={alt}
-        className={`${className} transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
-        onLoad={onLoad}
-      />
-      <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
+const Project = ({ project, index }) => {
+  const id = project.id ?? project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const aspectRatio = coverRatios[id] ?? `${project.width} / ${project.height}`;
+  const image = (
+    <div className="work-project-image" style={{ aspectRatio }}>
+      <img src={project.image} width={project.width} height={project.height} alt={`${project.title} — ${project.description}`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
     </div>
   );
-};
-
-const getProjectImageProps = (project) => {
-  if (project.fixedFrame) {
-    return {
-      className: 'h-full w-full object-cover',
-      containerClassName: `aspect-[3/4] overflow-hidden ${projectImageRadiusClass}`,
-    };
-  }
-
-  return {
-    className: 'w-full h-auto',
-    containerClassName: `overflow-hidden ${projectImageRadiusClass}`,
-  };
-};
-
-const ProjectCard = ({ project, titleSpacingClass, titleClassName }) => {
-  const [loaded, setLoaded] = useState(false);
-  const imageProps = getProjectImageProps(project);
-  const reserveAspectRatio = project.fixedFrame ? undefined : '3 / 4';
-
   const content = (
     <>
-      <ProjectImage
-        src={project.image}
-        alt={project.title}
-        {...imageProps}
-        loaded={loaded}
-        onLoad={() => setLoaded(true)}
-        reserveAspectRatio={reserveAspectRatio}
-      />
-      <div className={titleSpacingClass}>
-        {loaded ? (
-          <>
-            <h3 className={titleClassName}>
-              {project.title}
-            </h3>
-            <p className="text-gray-600 text-[16px]">
-              {project.description}
-            </p>
-          </>
-        ) : (
-          <div className="space-y-2">
-            <div className="skeleton h-7 w-[58%] rounded-md" />
-            <div className="skeleton h-5 w-[72%] rounded-md" />
-          </div>
-        )}
+      {project.link ? <MotionCursor label="View work">{image}</MotionCursor> : image}
+      <div className="work-project-caption">
+        <MotionTitle as="h2" kind="standard" lines={[project.title]} />
+        <div className="project-tags" role="list" aria-label="Project services">
+          {project.services.map((service) => <span key={service} role="listitem">{service}</span>)}
+        </div>
       </div>
     </>
   );
-
-  if (project.link) {
-    return (
-      <Link to={project.link} viewTransition className="group block" aria-label={project.title}>
-        {content}
-      </Link>
-    );
-  }
-
-  return <div className="group">{content}</div>;
+  return (
+    <article id={id} className="work-project reveal">
+      {project.link ? (
+        <Link className="work-project-link" to={project.link} viewTransition aria-label={`Explore ${project.title}`}>{content}</Link>
+      ) : content}
+    </article>
+  );
 };
 
-// Compute mobile order once
-const mobileProjects = (() => {
-  const ordered = [...projects].reverse();
-  const moveProject = (title, targetIndex) => {
-    const projectIndex = ordered.findIndex((project) => project.title === title);
-    if (projectIndex === -1) return;
-
-    const [project] = ordered.splice(projectIndex, 1);
-    ordered.splice(Math.min(targetIndex, ordered.length), 0, project);
-  };
-
-  const moveProjectToEnd = (title) => {
-    const projectIndex = ordered.findIndex((project) => project.title === title);
-    if (projectIndex === -1) return;
-
-    const [project] = ordered.splice(projectIndex, 1);
-    ordered.push(project);
-  };
-
-  moveProject("YouGo eSIM", 0);
-  moveProject("Tonus", 2);
-  moveProjectToEnd("Monfrere");
-
-  return ordered;
-})();
-
 const WorkPage = () => {
+  const gridRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    const cards = Array.from(grid.children);
+    grid.dataset.masonry = 'true';
+
+    const layout = () => {
+      const styles = getComputedStyle(grid);
+      const rowHeight = parseFloat(styles.gridAutoRows);
+      if (!rowHeight) return;
+
+      // Each card spans enough tracks for its content and the gap underneath it.
+      const rowGap = parseFloat(styles.getPropertyValue('--work-row-gap'));
+      const spans = cards.map(card => Math.ceil((card.getBoundingClientRect().height + rowGap) / rowHeight));
+      cards.forEach((card, index) => card.style.setProperty('--work-row-span', spans[index]));
+    };
+
+    layout();
+    const resize = new ResizeObserver(layout);
+    cards.forEach(card => resize.observe(card));
+    return () => resize.disconnect();
+  }, []);
+
   return (
-    <div className="min-h-screen bg-white">
-      {/* Horizontal white space around the container */}
-      <div className="px-4 md:px-8">
-        {/* White background with rounded corners container - 1800px max width */}
-        <div className="bg-white rounded-tl-3xl overflow-hidden max-w-[1800px] mx-auto">
-          {/* Hero Section with Navigation */}
-          <WorkHero />
-
-          {/* Projects Grid */}
-          <div className="max-w-[1800px] w-full">
-            {/* Mobile Grid - Single Column with Custom Order */}
-            <div className="md:hidden space-y-12 pb-32">
-              {mobileProjects.map((project, index) => (
-                <div key={index}>
-                  <ProjectCard
-                    project={project}
-                    titleSpacingClass="mt-6"
-                    titleClassName="text-[24px] font-medium mb-1"
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* Tablet and Desktop Grid - Normal Order */}
-            <div className="hidden md:block">
-              <div className="columns-2 lg:columns-4 gap-4 pb-32">
-                {projects.map((project, index) => (
-                  <div
-                    key={index}
-                    className="break-inside-avoid mb-8"
-                  >
-                    <ProjectCard
-                      project={project}
-                      titleSpacingClass="mt-4"
-                      titleClassName="text-[24px] font-medium leading-[1.2]"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+    <div className="page-shell work-page">
+      <Navigation />
+      <main id="main-content" tabIndex={-1}>
+        <WorkHero />
+        <section id="projects" className="work-projects page-container" aria-label="Oninova projects">
+          <div ref={gridRef} className="work-project-grid">
+            {projects.map((project, index) => <Project key={project.title} project={project} index={index} />)}
           </div>
-
-          {/* Footer */}
-          <Footer />
-        </div>
-      </div>
+          <div className="work-endnote reveal"><p>Have a project in mind?</p><a className="text-link" href="mailto:contact@oninova.net">Email us <ArrowIcon /></a></div>
+        </section>
+      </main>
+      <Footer />
     </div>
   );
 };
