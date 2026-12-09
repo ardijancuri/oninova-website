@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import argjira from '../assets/work/covers/argjira.webp';
 import bestMobile from '../assets/work/covers/best-mobile-storefront.webp';
+import nukaHome from '../assets/work/covers/nuka-home.webp';
 import { recentProjects } from '../data/recentProjects';
 import { yougoBrandingProject } from '../data/yougoProjects';
 import argjiraCase from '../pages/cases/argjira';
+import nukaHomeCase from '../pages/cases/nuka-home';
 import { ArrowIcon, MotionTitle } from './Icons';
 import { MotionCursor } from './MotionCursor';
 
@@ -21,6 +23,13 @@ const projects = [
     tags: argjiraCase.services,
     image: argjira,
     to: '/work/argjira',
+  },
+  {
+    title: nukaHomeCase.name,
+    description: 'An online bedding store where shoppers can place orders and businesses can apply for wholesale access.',
+    tags: nukaHomeCase.services,
+    image: nukaHome,
+    to: '/work/nuka-home',
   },
   {
     title: 'Best Mobile',

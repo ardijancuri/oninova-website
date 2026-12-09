@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { CaseHeading, CaseNext, CaseTextBlock } from '../components/CaseStudy';
@@ -166,7 +167,12 @@ export default function ProjectCasePage({ slug }) {
         <CaseTextBlock title={detailTitle} paragraphs={detail} />
 
         <ProjectScreen slug={slug} filename="product" screen={product} layout="detail" />
-        {additionalScreens.map((screen) => <ProjectScreen key={screen.filename} slug={slug} filename={screen.filename} screen={screen} layout="detail" />)}
+        {additionalScreens.map((screen) => (
+          <Fragment key={screen.filename}>
+            {screen.title && <CaseTextBlock title={screen.title} paragraphs={screen.paragraphs} />}
+            <ProjectScreen slug={slug} filename={screen.filename} screen={screen} layout="detail" />
+          </Fragment>
+        ))}
 
         {mobileApp && <ProjectMobileApp slug={slug} mobileApp={mobileApp} />}
         {operations && <CaseTextBlock title={operations.title} paragraphs={operations.paragraphs} />}

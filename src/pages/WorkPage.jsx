@@ -48,7 +48,7 @@ const projects = [
     services: projectCases.argjira.services,
   },
   {
-    title: 'Nuka Home', description: 'A home textiles store with a browsable product catalog and a dedicated wholesale request form.', image: nukaHome, width: 1254, height: 1254, link: '/work/nuka-home',
+    title: projectCases['nuka-home'].name, description: 'A home textiles store where shoppers can order bedding and businesses can apply for wholesale access.', image: nukaHome, width: 1254, height: 1254, link: '/work/nuka-home',
     services: projectCases['nuka-home'].services,
   },
   yougoBrandingProject,
