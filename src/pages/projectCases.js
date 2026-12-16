@@ -4,6 +4,7 @@ import homeplus from './cases/homeplus';
 import nukaHome from './cases/nuka-home';
 import oriente from './cases/oriente';
 import premiumParkHotel from './cases/premium-park-hotel';
+import ristoranteEuropa from './cases/ristorante-europa';
 import sallta from './cases/sallta';
 import saraTransporte from './cases/sara-transporte-ag';
 import takatTv from './cases/takat-tv';
@@ -20,6 +21,7 @@ export const projectCases = {
   oriente,
   'yougosim-platform': yougoPlatform,
   'premium-park-hotel': premiumParkHotel,
+  'ristorante-europa': ristoranteEuropa,
   sallta,
   'takat-tv': takatTv,
   'best-mobile': {

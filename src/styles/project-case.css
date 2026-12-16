@@ -8,7 +8,7 @@
   margin: 0;
 }
 
-.project-case-screen picture {
+.project-case-screen :is(picture, video) {
   display: block;
   background: #f4f4f4;
 }
@@ -17,7 +17,8 @@
   margin-inline: auto;
 }
 
-.project-case-screen:is(.page-container, [data-layout='dialog']) picture {
+.project-case-screen:is(.page-container, [data-layout='dialog']) > picture,
+.project-case-clip-toggle {
   overflow: hidden;
   border: 1px solid #e8e8e8;
   border-radius: var(--media-radius);
@@ -28,7 +29,7 @@
   margin-inline: auto;
 }
 
-.project-case-screen img,
+.project-case-screen :is(img, video),
 .project-case-artwork-image img {
   display: block;
   width: 100%;
@@ -40,6 +41,35 @@
   font-size: 14px;
   line-height: 1.5;
   color: #383838;
+}
+
+.project-case-clip-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: #f4f4f4;
+}
+
+.project-case-clip-toggle :is(picture, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.project-case-clip-toggle picture img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.project-case-clip-toggle .project-case-clip-chip {
+  inset: auto 14px 14px auto;
+  translate: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-case-clip-toggle:not(:focus-visible) .project-case-clip-chip { display: none; }
 }
 
 .project-case-artwork-heading .yougo-case-story-title {

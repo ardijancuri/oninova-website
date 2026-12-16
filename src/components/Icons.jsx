@@ -32,6 +32,10 @@ export function PlayIcon({ paused = true }) {
   return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">{paused ? <path d="m7 3 14 9-14 9V3Z" stroke="currentColor" strokeWidth="1.8" /> : <path d="M7 4v16M17 4v16" stroke="currentColor" strokeWidth="2.5" />}</svg>;
 }
 
+export function ReplayIcon() {
+  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .6 6.5" stroke="currentColor" strokeWidth="1.8" /></svg>;
+}
+
 export function MotionTitle({ lines, className = '', as: Tag = 'h2', id, kind = 'standard', firstWordSuffix }) {
   let wordCount = 0;
   const stagger = kind === 'hero' ? 80 : kind === 'section' ? 100 : 30;

@@ -1,8 +1,9 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { CaseHeading, CaseNext, CaseTextBlock } from '../components/CaseStudy';
-import { ArrowIcon, MotionTitle } from '../components/Icons';
+import { ArrowIcon, MotionTitle, PlayIcon, ReplayIcon } from '../components/Icons';
+import { MotionCursor } from '../components/MotionCursor';
 import { projectArtwork } from './projectArtwork';
 import { projectCases } from './projectCases';
 import '../styles/schedule-case.css';
@@ -16,29 +17,103 @@ const caseMedia = import.meta.glob('../assets/work/cases/*/*.webp', {
 
 const mediaUrl = (slug, file) => caseMedia[`../assets/work/cases/${slug}/${file}`];
 
+function ProjectClip({ clip, children }) {
+  const videoRef = useRef(null);
+  const requestedPlayback = useRef(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
+  const label = hasPlayed ? 'Replay' : 'Play';
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const minimumVisibility = .35;
+    let inView = false;
+
+    const syncPlayback = () => {
+      if (!inView || (reducedMotion.matches && !requestedPlayback.current)) {
+        video.pause();
+      } else if (!video.ended && video.paused) {
+        video.play().catch(() => {});
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= minimumVisibility;
+      syncPlayback();
+    }, { threshold: minimumVisibility });
+    observer.observe(video);
+    reducedMotion.addEventListener('change', syncPlayback);
+
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener('change', syncPlayback);
+      video.pause();
+    };
+  }, []);
+
+  const replay = () => {
+    const video = videoRef.current;
+    requestedPlayback.current = true;
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  };
+
+  return (
+    <MotionCursor icon={hasPlayed ? 'replay' : 'play'} label={label}>
+      <button
+        type="button"
+        className="project-case-clip-toggle"
+        style={{ aspectRatio: `${clip.width} / ${clip.height}` }}
+        aria-label={`${label} ${clip.label}`}
+        onClick={replay}
+      >
+        <video
+          ref={videoRef}
+          src={clip.src}
+          width={clip.width}
+          height={clip.height}
+          aria-hidden="true"
+          preload="none"
+          muted
+          playsInline
+          onPlaying={() => setHasPlayed(true)}
+        />
+        {!hasPlayed && children}
+        <span className="motion-cursor-chip project-case-clip-chip" aria-hidden="true">
+          {hasPlayed ? <ReplayIcon /> : <PlayIcon />}
+          <span>{label}</span>
+        </span>
+      </button>
+    </MotionCursor>
+  );
+}
+
 function ProjectScreen({ slug, filename, screen, hero = false, layout = 'full' }) {
   const inset = layout === 'catalog' || layout === 'detail';
-  const { alt, caption, desktop, mobile } = screen;
+  const { alt, caption, desktop, mobile, clip } = screen;
+  const picture = (
+    <picture>
+      <source
+        media="(max-width: 680px)"
+        srcSet={mediaUrl(slug, `${filename}-mobile.webp`)}
+        width={mobile[0]}
+        height={mobile[1]}
+      />
+      <img
+        src={mediaUrl(slug, `${filename}.webp`)}
+        alt={alt}
+        width={desktop[0]}
+        height={desktop[1]}
+        loading={hero ? 'eager' : 'lazy'}
+        fetchPriority={hero ? 'high' : undefined}
+        decoding="async"
+      />
+    </picture>
+  );
 
   return (
     <figure className={inset ? 'project-case-screen page-container' : 'project-case-screen'} data-layout={layout}>
-      <picture>
-        <source
-          media="(max-width: 680px)"
-          srcSet={mediaUrl(slug, `${filename}-mobile.webp`)}
-          width={mobile[0]}
-          height={mobile[1]}
-        />
-        <img
-          src={mediaUrl(slug, `${filename}.webp`)}
-          alt={alt}
-          width={desktop[0]}
-          height={desktop[1]}
-          loading={hero ? 'eager' : 'lazy'}
-          fetchPriority={hero ? 'high' : undefined}
-          decoding="async"
-        />
-      </picture>
+      {clip ? <ProjectClip clip={clip}>{picture}</ProjectClip> : picture}
       <figcaption className={layout === 'full' ? 'project-case-caption page-container' : 'project-case-caption'}>{caption}</figcaption>
     </figure>
   );
@@ -128,7 +203,7 @@ function ProjectMobileApp({ slug, mobileApp }) {
 
 export default function ProjectCasePage({ slug }) {
   const {
-    name, client, industry, site, services, intro, challenge, challengeScreen, solution, solutionFirst, detailTitle, detail, screens, mobileApp, operations, relatedWork,
+    name, client, industry, site, services, intro, challenge, challengeScreen, homepageMotion, solution, solutionFirst, detailTitle, detail, screens, mobileApp, operations, relatedWork,
     challengeTitle = 'The challenge',
     solutionTitle = 'What we did',
     artwork = projectArtwork[slug],
@@ -144,6 +219,7 @@ export default function ProjectCasePage({ slug }) {
           <ProjectScreen slug={slug} filename={challengeScreen.filename} screen={challengeScreen} layout="dialog" />
         )}
       />
+      {homepageMotion && <ProjectScreen slug={slug} filename={homepageMotion.filename} screen={homepageMotion} layout="catalog" />}
       {artwork && <ProjectArtwork slug={slug} artwork={artwork} />}
     </>
   );

@@ -1,9 +1,21 @@
 import oriente from '../assets/work/covers/oriente.webp';
+import ristoranteEuropa from '../assets/work/covers/ristorante-europa.webp';
 import woodmak from '../assets/work/covers/woodmak.webp';
+import ristoranteEuropaCase from '../pages/cases/ristorante-europa';
 import { yougoPlatformProject } from './yougoProjects';
 
 export const recentProjects = [
   yougoPlatformProject,
+  {
+    id: 'ristorante-europa',
+    title: ristoranteEuropaCase.name,
+    description: 'A restaurant website with a digital menu and phone reservations.',
+    services: ristoranteEuropaCase.services,
+    image: ristoranteEuropa,
+    width: 1254,
+    height: 1254,
+    link: '/work/ristorante-europa',
+  },
   {
     id: 'woodmak',
     title: 'Woodmak',

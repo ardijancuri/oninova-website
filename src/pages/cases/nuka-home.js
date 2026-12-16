@@ -1,6 +1,7 @@
 export default {
   name: 'Nuka Home',
   industry: 'Home textiles',
+  site: 'https://nukahome.com/',
   services: ['E-commerce', 'B2B / B2C', 'UI/UX design', 'Web development'],
   intro: 'We designed and built Nuka Home’s online store for bedding and home textiles. Shoppers can order for their homes, and businesses can apply for wholesale access.',
   challengeTitle: 'One catalog, two ways to buy',
